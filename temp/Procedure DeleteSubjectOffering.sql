@@ -3,7 +3,7 @@ CREATE OR ALTER PROCEDURE DeleteSubjectOffering
 AS
 BEGIN
     SET NOCOUNT ON;
-
+	
     DELETE FROM tblsubjectOffering
     WHERE offeringId = @OfferingId;
 END
