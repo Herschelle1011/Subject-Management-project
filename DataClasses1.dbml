@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="Schooldb" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=DESKTOP-L65AN15;Initial Catalog=Schooldb;Integrated Security=True;Connect Timeout=30;Encrypt=False;Trust Server Certificate=True" SettingsObjectName="__Subject_Loading_and_Room_Assignment_Monitoring_System.Properties.Settings" SettingsPropertyName="SchooldbConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.log_in" Member="log_ins">
+    <Type Name="log_in">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.register" Member="registers">
+    <Type Name="register">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblDepartment" Member="tblDepartments">
+    <Type Name="tblDepartment">
+      <Column Name="DepartmentID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="DepartmentName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ProgramID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="tblDepartment_tblsubject" Member="tblsubjects" ThisKey="DepartmentID" OtherKey="DepartmentID" Type="tblsubject" />
+      <Association Name="tblProgram_tblDepartment" Member="tblProgram" ThisKey="ProgramID" OtherKey="ProgramID" Type="tblProgram" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblProgram" Member="tblPrograms">
+    <Type Name="tblProgram">
+      <Column Name="ProgramID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProgramName" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Association Name="tblProgram_tblDepartment" Member="tblDepartments" ThisKey="ProgramID" OtherKey="ProgramID" Type="tblDepartment" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblsubject" Member="tblsubjects">
+    <Type Name="tblsubject">
+      <Column Name="subjectId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Code" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="LectureUnits" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LaboratoryUnits" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DepartmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="tblsubject_tblsubjectOffering" Member="tblsubjectOfferings" ThisKey="subjectId" OtherKey="subjectId" Type="tblsubjectOffering" />
+      <Association Name="tblDepartment_tblsubject" Member="tblDepartment" ThisKey="DepartmentID" OtherKey="DepartmentID" Type="tblDepartment" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblsubjectOffering" Member="tblsubjectOfferings">
+    <Type Name="tblsubjectOffering">
+      <Column Name="offeringId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Semester" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="SchoolYear" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="subjectId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="tblsubject_tblsubjectOffering" Member="tblsubject" ThisKey="subjectId" OtherKey="subjectId" Type="tblsubject" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.Admin_Login" Method="Admin_Login">
+    <Parameter Name="Username" Parameter="username" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="Password" Parameter="password" Type="System.String" DbType="NVarChar(50)" />
+    <ElementType Name="Admin_LoginResult">
+      <Column Name="UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="Roleid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetDepartmentByProgram" Method="GetDepartmentByProgram">
+    <Parameter Name="ProgramID" Parameter="programID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetDepartmentByProgramResult">
+      <Column Name="DepartmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DepartmentName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetProgramsByDepartment" Method="GetProgramsByDepartment">
+    <Parameter Name="DepartmentID" Parameter="departmentID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="GetProgramsByDepartmentResult">
+      <Column Name="ProgramID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProgramName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.InsertSubjects" Method="InsertSubjects">
+    <Parameter Name="Code" Parameter="code" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Title" Parameter="title" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="ProgramName" Parameter="programName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="DepartmentName" Parameter="departmentName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="LectureUnits" Parameter="lectureUnits" Type="System.Int32" DbType="Int" />
+    <Parameter Name="LaboratoryUnits" Parameter="laboratoryUnits" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.Register_Procedure" Method="Register_Procedure">
+    <Parameter Name="Username" Parameter="username" Type="System.String" DbType="NVarChar(200)" />
+    <Parameter Name="Password" Parameter="password" Type="System.String" DbType="NVarChar(200)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.GetDepartments" Method="GetDepartments">
+    <ElementType Name="GetDepartmentsResult">
+      <Column Name="DepartmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DepartmentName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.UpdateSubject" Method="UpdateSubject">
+    <Parameter Name="SubjectID" Parameter="subjectID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Code" Parameter="code" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Title" Parameter="title" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="ProgramName" Parameter="programName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="DepartmentName" Parameter="departmentName" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="LectureUnits" Parameter="lectureUnits" Type="System.Int32" DbType="Int" />
+    <Parameter Name="LaboratoryUnits" Parameter="laboratoryUnits" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.GetSubjectsWithDepartment" Method="GetSubjectsWithDepartment">
+    <ElementType Name="GetSubjectsWithDepartmentResult">
+      <Column Name="subjectId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Code" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DepartmentID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DepartmentName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="ProgramID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProgramName" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="LectureUnits" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="LaboratoryUnits" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetCodeandTitle" Method="GetCodeandTitle">
+    <ElementType Name="GetCodeandTitleResult">
+      <Column Name="subjectId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="DisplayText" Type="System.String" DbType="NVarChar(63)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.InsertSubjectOffering" Method="InsertSubjectOffering">
+    <Parameter Name="Semester" Parameter="semester" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SchoolYear" Parameter="schoolYear" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SubjectId" Parameter="subjectId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.GetSubjectOffering" Method="GetSubjectOffering">
+    <ElementType Name="GetSubjectOfferingResult">
+      <Column Name="offeringId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="subjectId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Semester" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="SchoolYear" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Subject" Type="System.String" DbType="NVarChar(63)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.UpdateSubjectOffering" Method="UpdateSubjectOffering">
+    <Parameter Name="OfferingId" Parameter="offeringId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="SubjectId" Parameter="subjectId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Semester" Parameter="semester" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SchoolYear" Parameter="schoolYear" Type="System.String" DbType="NVarChar(50)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.DeleteSubjectOffering" Method="DeleteSubjectOffering">
+    <Parameter Name="OfferingId" Parameter="offeringId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.DeleteSubject" Method="DeleteSubject">
+    <Parameter Name="subjectId" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>
